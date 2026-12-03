@@ -1,7 +1,10 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:fight_for_initiative/orchestrator/orchestrator.dart';
 import 'package:flame/components.dart';
+import 'package:flame/effects.dart';
+import 'package:flutter/material.dart';
 
 class OrchestratorCountdown extends PositionComponent
     with ParentIsA<Orchestrator> {
@@ -11,8 +14,22 @@ class OrchestratorCountdown extends PositionComponent
   Timer get timer => _timer ??= Timer(
     timerDuration,
     autoStart: false,
-    onTick: parent.timerComplete,
+    repeat: false,
+    onTick: timerComplete,
   );
+
+  final fightEffect = SequenceEffect([
+    ScaleEffect.by(
+      Vector2.all(1.5),
+      EffectController(
+        duration: .5,
+        curve: Curves.decelerate,
+        reverseDuration: 0.5,
+        reverseCurve: Curves.decelerate,
+      ),
+    ),
+    RemoveEffect(delay: 0.1),
+  ]);
 
   TextComponent? _textComponent;
 
@@ -25,12 +42,10 @@ class OrchestratorCountdown extends PositionComponent
 
   start() {
     timer.reset();
-    print("Timer start");
     timer.start();
   }
 
   stop() {
-    print("Timer stop");
     timer.stop();
     timer.reset();
   }
@@ -49,11 +64,27 @@ class OrchestratorCountdown extends PositionComponent
       textComponent.text = (timer.limit - timer.current).ceil().toStringAsFixed(
         0,
       );
+    } else if (!timer.finished && textComponent.text.isNotEmpty) {
+      textComponent.text = "";
     }
   }
 
+  timerComplete() {
+    textComponent.text = "FIGHT!";
+    add(fightEffect);
+    parent.timerComplete();
+  }
+
   TextComponent _getTextComponent() {
-    final textComponent = TextComponent(text: "Test Text");
+    final renderer = TextPaint(
+      style: TextStyle(fontSize: 128.0, color: Colors.white),
+    );
+
+    final textComponent = TextComponent(
+      text: "",
+      textRenderer: renderer,
+      anchor: Anchor.center,
+    );
     return textComponent;
   }
 }

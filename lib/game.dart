@@ -53,4 +53,13 @@ class FFIWorld extends World with HasGameReference {
     final field = Field(game.size);
     return field;
   }
+
+  @override
+  void render(canvas) {
+    canvas.drawLine(Offset(-10, 0), Offset(10, 0) , Paint()..color=Colors.white);
+    canvas.drawLine(Offset(0, -10), Offset(0, 10) , Paint()..color=Colors.white);
+    canvas.drawCircle(Offset.zero, 300, Paint()..color=Colors.white..style=PaintingStyle.stroke);
+    canvas.drawCircle(Offset(100,100), 5, Paint()..color=Colors.red);
+    super.render(canvas);
+  }
 }

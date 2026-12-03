@@ -15,8 +15,8 @@ class Field extends RectangleComponent
         Vector2(1.0, 1.0),
         parentSize: parentSize,
         position: -parentSize / 2,
-        paint: Paint()..color = const Color.fromRGBO(0, 0, 0, 0),
-        priority: 0,
+        paint: Paint()..color = Color.fromRGBO(0,0,0,0),
+        priority: -5,
       );
 
   int get spawnPointCount => children.query<SpawnPoint>().length;

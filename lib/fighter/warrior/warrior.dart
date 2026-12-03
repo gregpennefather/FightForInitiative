@@ -14,8 +14,4 @@ class WarriorFighter extends Fighter {
         ComponentKey.named("WarriorFighter"),
       );
 
-  @override
-  Future<void> onLoad() async {
-    super.onLoad();
-  }
 }
